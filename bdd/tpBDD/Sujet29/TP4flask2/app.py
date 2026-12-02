@@ -7,33 +7,6 @@ app = Flask(__name__)
 app.secret_key = 'une cle(token) : grain de sel(any random string)'
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 
-# 1 table  typepneuVelo
-
-typePneuVelo = [profiles_settings.xml
-    {'id': 1, 'libelleType': 'Ville'},
-    {'id': 2, 'libelleType': 'VTT'},
-    {'id': 3, 'libelleType': 'Route'},
-    {'id': 4, 'libelleType': 'Vélo électrique'},
-    {'id': 5, 'libelleType': 'Enfant'}
-]
-
-# 2 table  pneuVelo
-pneuVelo = [
-    {'id': 1, 'nomPneu': 'Pneu velo Confort Michelin', 'fabricant': 'Michelin', 'modelePneu': 'Pneu Michelin blanc et noir', 'largeurPneu': 3, 'diametreJante': 65, 'dimension': '22 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 1, 'prixPneu': 22.00, 'image': 'pneu_michelin_blanc_noir.png'},
-    {'id': 2, 'nomPneu': 'Pneu VTT Crossmax', 'fabricant': 'Mavic', 'modelePneu': 'Crossmax Pro', 'largeurPneu': 2.4, 'diametreJante': 60, 'dimension': '29 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 2, 'prixPneu': 55.00, 'image': 'pneu_VTT_crossmax.png'},
-    {'id': 3, 'nomPneu': 'Pneu ville CityTouring', 'fabricant': 'Continental', 'modelePneu': 'TourRide', 'largeurPneu': 3, 'diametreJante': 62, 'dimension': '28 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 1, 'prixPneu': 35.58, 'image': 'pneu_ville_touring.png'},
-    {'id': 4, 'nomPneu': 'Pneu Route Ultrasport', 'fabricant': 'Schwalbe', 'modelePneu': 'Ultrasport', 'largeurPneu': 2, 'diametreJante': 70, 'dimension': '28 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 3, 'prixPneu': 28.00, 'image': 'pneu_ultrasport.png'},
-    {'id': 5, 'nomPneu': 'Pneu Cars', 'fabricant': 'Michelin', 'modelePneu': 'Mich&Flash', 'largeurPneu': 1.3, 'diametreJante': 15, 'dimension': '16 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 5, 'prixPneu': 15.00, 'image': 'pneu_cars.png'},
-    {'id': 6, 'nomPneu': 'Pneu Big Ben', 'fabricant': 'Schwalbe', 'modelePneu': 'Ballon', 'largeurPneu': 2.3, 'diametreJante': 30, 'dimension': '26 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 4, 'prixPneu': 20.00, 'image': 'pneu_big_ben.png'},
-    {'id': 7, 'nomPneu': 'Pneu Energy', 'fabricant': 'Michelin', 'modelePneu': 'ElectrikRide', 'largeurPneu': 3, 'diametreJante': 35, 'dimension': '29 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 4, 'prixPneu': 22.64, 'image': 'pneu_energy.png'},
-    {'id': 8, 'nomPneu': 'Pneu Touring Marathon', 'fabricant': 'Schwalbe', 'modelePneu': 'Touring', 'largeurPneu': 5, 'diametreJante': 55, 'dimension': '26 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 3, 'prixPneu': 60.00, 'image': 'pneu_touring_marathon.png'},
-    {'id': 9, 'nomPneu': 'Pneu VTT Ikon', 'fabricant': 'Maxxis', 'modelePneu': 'EXO', 'largeurPneu': 7, 'diametreJante': 63, 'dimension': '29 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 2, 'prixPneu': 33.99, 'image': 'pneu_VTT_Ikon.png'},
-    {'id': 10, 'nomPneu': 'Pneu Route Corsa', 'fabricant': 'Veloflex', 'modelePneu': 'Corsa Evo', 'largeurPneu': 2, 'diametreJante': 75, 'dimension': '25 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 3, 'prixPneu': 49.26, 'image': 'pneu_route_corsa.png'},
-    {'id': 11, 'nomPneu': 'Pneu velo Zig Zag', 'fabricant': 'Oxford', 'modelePneu': 'Noir traditionnel', 'largeurPneu': 3.2, 'diametreJante': 58, 'dimension': '26 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 1, 'prixPneu': 10.00, 'image': 'pneu_velo_zig_zag.png'},
-    {'id': 12, 'nomPneu': 'Pneu Kid Road', 'fabricant': 'Bike Original', 'modelePneu': 'RoadTown', 'largeurPneu': 1.5, 'diametreJante': 18, 'dimension': '18 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 5, 'prixPneu': 12.00, 'image': 'pneu_kid_road.png'},
-    {'id': 13, 'nomPneu': 'Pneu VTT Syerra', 'fabricant': 'Vittoria', 'modelePneu': 'TLR G2', 'largeurPneu': 3, 'diametreJante': 46, 'dimension': '27 pouces', 'dateCreation': '2023-02-02', 'typePneu_id': 2, 'prixPneu': 44.99, 'image': 'pneu_VTT_syerra.png'}
-]
-
 # page de base
 @app.route('/')
 
